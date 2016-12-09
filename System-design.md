@@ -5,6 +5,7 @@ What does it mean in practice? Let's see:
 * Services focus on a single domain and responsibilities that are related to the entities. For example handling the user authentication is a totally different task than filtering the remarks. 
 * Services can easily scale independently from each other. All you need to do is to spawn a new instance of the particular service - the horizontal scaling has a much bigger advantage over the vertical one.
 * Services have no idea about the other parts of the system - they're just "unit of work" that processes the commands and publishes events. Loose coupling is the key while designing microservices.
+* Services share their commands, events, DTOs and operation codes in a form of NuGet package that name ends with *.Shared*, so it can be referenced by other projects.
 * CQRS allows separating reads from writes, which eventually turns into much easier scaling as you can easily distinguish between the commands and the queries. 
 * Data is being held in a very efficient, read-only storage that contains already "flattened" objects ready to be returned to the end users directly.
 
