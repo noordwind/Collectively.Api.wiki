@@ -9,5 +9,5 @@ What does it mean in practice? Let's see:
 
 Having the general overview of the Coolector architecture, let's describe the core parts of the system:
 * API - acts as a gateway to the whole system, that receives the user requests (translated into commands and queries) via HTTP requests. It is aware only of the service bus for publishing the commands and the storage service which is being used for retrieving the data via queries.
-* Storage - handles the data storing using its internal database, by subscribing to the particular events. The data storage client which is the API is not aware where does the data come from (storage database, cache, some other service etc.) which makes this service a transparent data provider.
-* Services - a set of microservices that are independent from each other (and also unaware about anything else), which are being tied to the specific domain and business logic. 
+* Storage - handles storing the data using its internal database. It does subscribe to the particular events in order to fetch the data from a particular service and "flatten" the object accordingly so it's directly ready to use by the end user. The data storage client which is the API in our system is not being aware where does the data come from (storage database, cache, some other service etc.) which makes this service a truly transparent data provider.
+* Services - a set of microservices that are independent of each other (and also unaware of anything else), which are being tied to the specific domain and business logic. 
