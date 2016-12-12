@@ -12,7 +12,7 @@ What does it mean in practice? Let's see:
 The picture below represents the design of the Coolector system:
 ![](http://i.imgur.com/ZQhObu9.png)
 
-Having the general overview of the Coolector architecture, let's describe the core parts of the system:
+Having the general overview of the Coolector architecture, let's describe its core parts:
 * **API** - acts as a gateway to the whole system, that receives the user requests (translated into commands and queries) via HTTP requests. It is aware only of the service bus for publishing the commands and the storage service which is being used for retrieving the data via queries.
 * **Storage** - handles storing the data using its internal database. It does subscribe to the particular events in order to fetch the data from a particular service and "flatten" the object accordingly so it's directly ready to use by the end user. The data storage client which is the API in our system is not being aware where does the data come from (storage database, cache, some other service etc.) which makes this service a truly transparent data provider.
 * **Microservices** - a set of services that are independent of each other (and also unaware of anything else besides their own tasks that are related to handling the particular commands and events), which are being tied to the specific domain and business logic. 
