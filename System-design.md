@@ -10,8 +10,7 @@ What does it mean in practice? Let's see:
 * Data is being held in a very efficient, read-only storage that contains already "flattened" objects ready to be returned to the end users directly.
 
 The picture below represents the design of the Coolector system:
-![](https://lh4.googleusercontent.com/CbQb9D4Y1evqPZU2yvllQnXWQjPlYm_SERjw9l84OvvAKrNV4R6GUPg0ijQaW00KZSOeIYQWrenoIHc=w1920-h990-rw)
-
+![](http://i.imgur.com/ZQhObu9.png)
 
 Having the general overview of the Coolector architecture, let's describe the core parts of the system:
 * **API** - acts as a gateway to the whole system, that receives the user requests (translated into commands and queries) via HTTP requests. It is aware only of the service bus for publishing the commands and the storage service which is being used for retrieving the data via queries.
