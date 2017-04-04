@@ -1,4 +1,4 @@
-The design of Coolector system is heavily based on the microservices and CQRS patterns. 
+The design of Collectively system is heavily based on the microservices and CQRS patterns. 
 What does it mean in practice? Let's see:
 * Each service is an independent project (as well as the repository), therefore it can be developed and deployed with its own lifecycle without interfering the other parts of the system. 
 * Services have their own databases that are suited for their needs. It also eliminates the bottlenecks related to the data reads or writes.
@@ -7,7 +7,7 @@ What does it mean in practice? Let's see:
 * Services have no idea about the other parts of the system - they're just "unit of work" that processes the commands and publishes events. Loose coupling is the key while designing microservices.
 * Services share their commands, events, DTOs and operation codes in a form of NuGet package that name ends with *.Shared*, so it can be referenced by other projects.
 * CQRS allows separating reads from writes, which eventually turns into much easier scaling as you can easily distinguish between the commands and the queries. 
-* Data is being held in a very efficient, read-only storage that contains already "flattened" objects ready to be returned to the end users directly.
+* Data is being held in a very efficient, read-only [storage](https://github.com/noordwind/Coolector.Services.Storage) that contains already "flattened" objects ready to be returned to the end users directly.
 
 The picture below represents the design of the Coolector system:
 ![](http://i.imgur.com/ZQhObu9.png)
